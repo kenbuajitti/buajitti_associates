@@ -153,17 +153,20 @@ export default async function Page({ params: paramsPromise }: Args) {
       ) : teamCards ? (
         <section className="container corporate-team" aria-label="Management team">
           <div className="corporate-team-grid">
-            {teamCards.map(({ copy, media }, index) => (
+            {teamCards.map(({ copy, media }, index) => {
+              const staticPhoto = media.alt ? teamPhotos[media.alt] : undefined
+              return (
               <div key={index} className="corporate-team-card">
                 <div className={`corporate-team-photo${index === 0 ? ' corporate-team-photo-tight' : ''}`}>
-                  {teamPhotos[media.alt] ? (
+                  {staticPhoto ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={teamPhotos[media.alt].src} alt={media.alt} width={teamPhotos[media.alt].width} height={teamPhotos[media.alt].height} className="corporate-team-image" loading="eager" fetchPriority="high" />
+                    <img src={staticPhoto.src} alt={media.alt ?? ""} width={staticPhoto.width} height={staticPhoto.height} className="corporate-team-image" loading="eager" fetchPriority="high" />
                   ) : <Media resource={media} imgClassName="corporate-team-image" size="(max-width: 640px) 240px, 280px" />}
                 </div>
                 <RichText data={copy} enableGutter={false} className="corporate-service-copy" />
               </div>
-            ))}
+              )
+            })}
           </div>
         </section>
       ) : portfolioCards ? (
