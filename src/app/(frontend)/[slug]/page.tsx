@@ -9,6 +9,7 @@ import { homeStatic } from '@/endpoints/seed/home-static'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import Link from 'next/link'
+import CompanyContact from '@/components/CompanyContact'
 import { Building2, Workflow, Cloud, ChartNoAxesCombined, Plug, BrainCircuit } from 'lucide-react'
 import RichText from '@/components/RichText'
 import { Media } from '@/components/Media'
@@ -84,6 +85,7 @@ export default async function Page({ params: paramsPromise }: Args) {
   const aboutColumn = decodedSlug === 'about' && layout?.[0]?.blockType === 'content'
     && layout[0].columns?.length === 1 && !layout[0].columns[0].enableLink
     ? layout[0].columns[0].richText : null
+  const contactPage = decodedSlug === 'contact' && layout?.[0]?.blockType === 'content' && layout[1]?.blockType === 'formBlock'
   const teamCards = decodedSlug === 'team' ? getTeamCards(layout) : null
   const portfolioCards = decodedSlug === 'portfolio' ? getPortfolioCards(layout) : null
 
@@ -128,7 +130,15 @@ export default async function Page({ params: paramsPromise }: Args) {
           </section>
         </>
       ) : <RenderHero {...hero} />}
-      {expertiseSections && expertiseColumn ? (
+      {contactPage ? (
+        <>
+          <section className="container corporate-contact" aria-label="Contact information and inquiry form">
+            <div className="corporate-contact-info"><RenderBlocks blocks={layout.slice(0, 1)} /></div>
+            <CompanyContact />
+          </section>
+          <RenderBlocks blocks={layout.slice(2)} />
+        </>
+      ) : expertiseSections && expertiseColumn ? (
         <>
           <section className="container corporate-expertise" aria-label="Our expertise">
             <div className="corporate-expertise-grid">
