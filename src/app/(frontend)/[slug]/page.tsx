@@ -11,6 +11,7 @@ import { RenderBlocks } from '@/blocks/RenderBlocks'
 import Link from 'next/link'
 import { Building2, Workflow, Cloud, ChartNoAxesCombined, Plug, BrainCircuit } from 'lucide-react'
 import RichText from '@/components/RichText'
+import { Media } from '@/components/Media'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -80,6 +81,9 @@ export default async function Page({ params: paramsPromise }: Args) {
     ? layout[0].columns[0].richText : null
   const expertiseSections = expertiseColumn ? splitExpertise(expertiseColumn) : null
 
+  const teamCards = decodedSlug === 'team' ? getTeamCards(layout) : null
+  const portfolioCards = decodedSlug === 'portfolio' ? getPortfolioCards(layout) : null
+
   return (
     <article className={corporateHome ? "pb-24" : "pt-16 pb-24"}>
       <PageClient />
@@ -146,6 +150,37 @@ export default async function Page({ params: paramsPromise }: Args) {
           </section>
           <RenderBlocks blocks={layout.slice(1)} />
         </>
+      ) : teamCards ? (
+        <section className="container corporate-team" aria-label="Management team">
+          <div className="corporate-team-grid">
+            {teamCards.map(({ copy, media }, index) => (
+              <div key={index} className="corporate-team-card">
+                <div className={`corporate-team-photo${index === 0 ? ' corporate-team-photo-tight' : ''}`}>
+                  <Media resource={media} imgClassName="corporate-team-image" size="(max-width: 640px) 240px, 280px" />
+                </div>
+                <RichText data={copy} enableGutter={false} className="corporate-service-copy" />
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : portfolioCards ? (
+        <section className="container corporate-portfolio" aria-label="Selected client engagements">
+          <div className="corporate-portfolio-grid">
+            {portfolioCards.map(({ copy, client }) => (
+              <div key={client.name} className="corporate-portfolio-card">
+                <div className="corporate-portfolio-logo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={client.logo} alt={client.name} width={240} height={90} loading="lazy" />
+                </div>
+                <p className="corporate-portfolio-industry">{client.industry}</p>
+                <RichText data={copy} enableGutter={false} className="corporate-service-copy" />
+              </div>
+            ))}
+          </div>
+          <div className="corporate-expertise-contact">
+            <Link href="/contact" className="corporate-cta">Discuss Your Project</Link>
+          </div>
+        </section>
       ) : <RenderBlocks blocks={remainingBlocks} />}
     </article>
   )
@@ -171,6 +206,45 @@ function splitExpertise(data: ExpertiseRichText) {
   // Fall back to the normal CMS renderer if the content structure changes.
   if (sections.length < 6 || !expertiseHeadings.every((heading, i) => headings[i] === heading)) return null
   return sections
+}
+
+const portfolioClients = [
+  { name: 'Navy Federal Credit Union', industry: 'Financial Services', logo: '/company-clients/nfcu.png' },
+  { name: 'Wesco International', industry: 'Industrial Distribution', logo: '/company-clients/wesco.png' },
+  { name: 'Department of Veterans Affairs', industry: 'Federal Government', logo: '/company-clients/va.webp' },
+]
+
+function getPortfolioCards(layout: RequiredDataFromCollectionSlug<'pages'>['layout']) {
+  // Only replace the known imported layout. Preserve arbitrary CMS changes via fallback.
+  if (layout.length !== 5 || layout[1]?.blockType !== 'mediaBlock' || layout[3]?.blockType !== 'mediaBlock') return null
+  const cards: { copy: ExpertiseRichText; client: typeof portfolioClients[number] }[] = []
+  for (const [index, client] of portfolioClients.entries()) {
+    const block = layout[index * 2]
+    if (block?.blockType !== 'content' || block.columns?.length !== 1 || block.columns[0].enableLink) return null
+    const copy = block.columns[0].richText
+    if (!copy) return null
+    const first = copy.root.children[0]
+    if (!first || first.type !== 'heading' || !('children' in first) || !Array.isArray(first.children)) return null
+    const label = first.children.map((child) => 'text' in child ? child.text : '').join('')
+    if (label !== client.name) return null
+    cards.push({ copy, client })
+  }
+  return cards
+}
+
+function getTeamCards(layout: RequiredDataFromCollectionSlug<'pages'>['layout']) {
+  if (!layout.length || layout.length % 2 !== 0) return null
+  const cards: { copy: ExpertiseRichText; media: import('@/payload-types').Media }[] = []
+  for (let i = 0; i < layout.length; i += 2) {
+    const block = layout[i]
+    const photo = layout[i + 1]
+    if (block?.blockType !== 'content' || block.columns?.length !== 1 || block.columns[0].enableLink) return null
+    const copy = block.columns[0].richText
+    if (!copy || photo?.blockType !== 'mediaBlock' || !photo.media || typeof photo.media !== 'object') return null
+    if (!photo.media.mimeType?.startsWith('image/')) return null
+    cards.push({ copy, media: photo.media })
+  }
+  return cards
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
