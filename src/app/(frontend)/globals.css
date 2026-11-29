@@ -222,3 +222,27 @@ html[data-theme='dark'],
 html[data-theme='light'] {
   opacity: initial;
 }
+
+
+/* Buajitti & Associates public website branding */
+.corporate-header, .corporate-hero, .corporate-footer { background: #344d75; color: white; }
+.corporate-header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; padding-block: 1.4rem; }
+.corporate-wordmark { color: #fff; font-size: clamp(1rem, 2vw, 1.55rem); font-weight: 750; letter-spacing: .035em; white-space: nowrap; }
+.corporate-wordmark sup { font-size: .43em; margin-left: .15em; vertical-align: super; }
+.corporate-header nav { flex-wrap: wrap; }
+.corporate-header nav a, .corporate-header nav svg { color: #fff; }
+.corporate-header nav a:hover { color: #8cddfa; }
+.corporate-hero-grid { display: grid; grid-template-columns: minmax(0,1fr); align-items: center; gap: 2rem; padding-block: clamp(2rem, 5vw, 5rem); }
+.corporate-hero-copy { margin: 0; color: #e0e9f4; }
+.corporate-hero-copy h1 { color: white; font-size: clamp(2rem, 3.5vw, 3.45rem); font-weight: 750; line-height: 1.12; letter-spacing: -.025em; margin: 0 0 1.2rem; }
+.corporate-hero-copy p { color: #e0e9f4; font-size: clamp(1rem, 1.45vw, 1.2rem); line-height: 1.65; }
+.corporate-cta { display: inline-flex; margin-top: 1.25rem; padding: .85rem 1.5rem; border-radius: 999px; background: #8cddfa; color: #173653; font-weight: 700; }
+.corporate-cta:hover { background: #b9edff; }
+.corporate-hero-image { display: block; width: 100%; height: auto; max-height: 490px; object-fit: contain; margin: auto; }
+.corporate-clients { background: #f2f4f6; padding-block: 1.3rem; }
+.corporate-client-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; align-items: center; justify-items: center; }
+.corporate-client-grid img { max-width: 150px; width: 100%; height: 64px; object-fit: contain; }
+@media (min-width: 768px) {
+  .corporate-hero-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .corporate-client-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}

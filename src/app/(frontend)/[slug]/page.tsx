@@ -8,6 +8,9 @@ import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
+import Link from 'next/link'
+import { Media } from '@/components/Media'
+import RichText from '@/components/RichText'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
@@ -65,17 +68,46 @@ export default async function Page({ params: paramsPromise }: Args) {
   }
 
   const { hero, layout } = page
+  // Move the imported first media block into the homepage hero; keep CMS content editable.
+  const firstBlock = layout?.[0]
+  const heroMedia = firstBlock?.blockType === 'mediaBlock' ? firstBlock.media : null
+  const corporateHome = decodedSlug === 'home' && hero.type === 'lowImpact' &&
+    !!hero.richText && !!heroMedia && typeof heroMedia === 'object'
+  const remainingBlocks = corporateHome ? layout.slice(1) : layout
 
   return (
-    <article className="pt-16 pb-24">
+    <article className={corporateHome ? "pb-24" : "pt-16 pb-24"}>
       <PageClient />
       {/* Allows redirects for valid pages too */}
       <PayloadRedirects disableNotFound url={url} />
 
       {draft && <LivePreviewListener />}
 
-      <RenderHero {...hero} />
-      <RenderBlocks blocks={layout} />
+      {corporateHome ? (
+        <>
+          <section className="corporate-hero">
+            <div className="container corporate-hero-grid">
+              <div>
+                {hero.richText && <RichText data={hero.richText} enableGutter={false} className="corporate-hero-copy" />}
+                <Link href="/expertise" className="corporate-cta">Explore Our Services</Link>
+              </div>
+              <Media resource={heroMedia} priority size="(max-width: 767px) 90vw, 48vw" imgClassName="corporate-hero-image" />
+            </div>
+          </section>
+          <section className="corporate-clients" aria-label="Selected client engagements">
+            <div className="container corporate-client-grid">
+              {[
+                ['wesco', 'WESCO'], ['nvisionkc', 'nVisionKC'],
+                ['in', 'State of Indiana'], ['nfcu', 'Navy Federal Credit Union'],
+              ].map(([file, label]) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={file} src={`/company-clients/${file}.png`} alt={label} loading="lazy" />
+              ))}
+            </div>
+          </section>
+        </>
+      ) : <RenderHero {...hero} />}
+      <RenderBlocks blocks={remainingBlocks} />
     </article>
   )
 }
