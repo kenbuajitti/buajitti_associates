@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       if (!key) throw new Error('Missing ResEND configuration')
       const result = await fetch('https://api.resend.com/emails', {
         method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'Idempotency-Key': `company-inquiry-${submission.id}` },
-        body: JSON.stringify({ from: 'Buajitti Associates Website <website@buajittiassociates.com>', to: ['kenb@buajittiassociates.com'], reply_to: data.email, subject: `Website inquiry: ${data.subject}`, text: `Name: ${data.name}\nCompany: ${data.company}\nEmail: ${data.email}\nSubject: ${data.subject}\n\n${data.message}` }),
+        body: JSON.stringify({ from: 'Buajitti Associates Website <website@buajittiassociates.com>', to: ['kenb@buajittiassociates.com', 'ken_buajitti@hotmail.com'], reply_to: data.email, subject: `Website inquiry: ${data.subject}`, text: `Name: ${data.name}\nCompany: ${data.company}\nEmail: ${data.email}\nSubject: ${data.subject}\n\n${data.message}` }),
         signal: AbortSignal.timeout(10000),
       })
       if (!result.ok) throw new Error(`Resend HTTP ${result.status}`)
