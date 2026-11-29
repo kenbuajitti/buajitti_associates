@@ -81,6 +81,9 @@ export default async function Page({ params: paramsPromise }: Args) {
     ? layout[0].columns[0].richText : null
   const expertiseSections = expertiseColumn ? splitExpertise(expertiseColumn) : null
 
+  const aboutColumn = decodedSlug === 'about' && layout?.[0]?.blockType === 'content'
+    && layout[0].columns?.length === 1 && !layout[0].columns[0].enableLink
+    ? layout[0].columns[0].richText : null
   const teamCards = decodedSlug === 'team' ? getTeamCards(layout) : null
   const portfolioCards = decodedSlug === 'portfolio' ? getPortfolioCards(layout) : null
 
@@ -150,6 +153,30 @@ export default async function Page({ params: paramsPromise }: Args) {
           </section>
           <RenderBlocks blocks={layout.slice(1)} />
         </>
+      ) : aboutColumn ? (
+        <>
+          <section className="container corporate-about" aria-label="Our approach">
+            <div className="corporate-about-intro">
+              <RichText data={aboutColumn} enableGutter={false} className="corporate-service-copy" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/company-clients/about-analytics.webp" alt="Illustration of business analytics and collaboration" width={900} height={554} loading="eager" fetchPriority="high" />
+            </div>
+            <h2 className="corporate-about-heading">Our business principles</h2>
+            <div className="corporate-about-grid">
+              {aboutPrinciples.map(({ title, description, Icon }) => (
+                <div key={title} className="corporate-service-card">
+                  <span className="corporate-service-icon"><Icon size={28} aria-hidden="true" /></span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              ))}
+            </div>
+            <div className="corporate-expertise-contact">
+              <Link href="/contact" className="corporate-cta">Discuss Your Project</Link>
+            </div>
+          </section>
+          <RenderBlocks blocks={layout.slice(1)} />
+        </>
       ) : teamCards ? (
         <section className="container corporate-team" aria-label="Management team">
           <div className="corporate-team-grid">
@@ -191,6 +218,13 @@ export default async function Page({ params: paramsPromise }: Args) {
     </article>
   )
 }
+
+const aboutPrinciples = [
+  { title: 'Scalability', description: 'Design solutions that can adapt as your organization and its requirements grow.', Icon: Building2 },
+  { title: 'Return on investment', description: 'Focus technology decisions on business value, operational efficiency and reduced manual effort.', Icon: ChartNoAxesCombined },
+  { title: 'Innovation', description: 'Combine established Microsoft technologies with emerging artificial intelligence capabilities.', Icon: BrainCircuit },
+  { title: 'Experience', description: 'Draw on enterprise consulting experience across financial services, industrial distribution and government.', Icon: Workflow },
+]
 
 const expertiseIcons = [Building2, Workflow, Cloud, ChartNoAxesCombined, Plug, BrainCircuit]
 const expertiseHeadings = ['Enterprise applications', 'Business automation', 'Cloud solutions', 'Business intelligence', 'Enterprise integration', 'Emerging AI capabilities']
