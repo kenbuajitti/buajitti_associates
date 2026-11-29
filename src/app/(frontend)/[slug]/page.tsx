@@ -9,7 +9,6 @@ import { homeStatic } from '@/endpoints/seed/home-static'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import Link from 'next/link'
-import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
@@ -68,7 +67,7 @@ export default async function Page({ params: paramsPromise }: Args) {
   }
 
   const { hero, layout } = page
-  // Move the imported first media block into the homepage hero; keep CMS content editable.
+  // Keep the imported hero layout, but serve the original illustration as a static asset.
   const firstBlock = layout?.[0]
   const heroMedia = firstBlock?.blockType === 'mediaBlock' ? firstBlock.media : null
   const corporateHome = decodedSlug === 'home' && hero.type === 'lowImpact' &&
@@ -91,7 +90,16 @@ export default async function Page({ params: paramsPromise }: Args) {
                 {hero.richText && <RichText data={hero.richText} enableGutter={false} className="corporate-hero-copy" />}
                 <Link href="/expertise" className="corporate-cta">Explore Our Services</Link>
               </div>
-              <Media resource={heroMedia} priority size="(max-width: 767px) 90vw, 48vw" imgClassName="corporate-hero-image" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/company-clients/hero.webp"
+                alt="Enterprise technology solutions illustration"
+                width={780}
+                height={646}
+                loading="eager"
+                fetchPriority="high"
+                className="corporate-hero-image"
+              />
             </div>
           </section>
           <section className="corporate-clients" aria-label="Selected client engagements">
