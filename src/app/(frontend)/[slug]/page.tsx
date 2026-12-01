@@ -122,9 +122,12 @@ export default async function Page({ params: paramsPromise }: Args) {
               {[
                 ['wesco', 'WESCO'], ['nvisionkc', 'nVisionKC'],
                 ['in', 'State of Indiana'], ['nfcu', 'Navy Federal Credit Union'],
-              ].map(([file, label]) => (
+                ['va.webp', 'Department of Veterans Affairs'], ['lam', 'Lam Research'],
+               ].map(([file, label]) => file === 'lam' ? (
+                <span key={file} className="corporate-client-wordmark">{label}</span>
+              ) : (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={file} src={`/company-clients/${file}.png`} alt={label} loading="lazy" />
+                <img key={file} src={`/company-clients/${file.endsWith('.webp') ? file : `${file}.png`}`} alt={label} loading="lazy" />
               ))}
             </div>
           </section>
@@ -209,13 +212,17 @@ export default async function Page({ params: paramsPromise }: Args) {
       ) : portfolioCards ? (
         <section className="container corporate-portfolio" aria-label="Selected client engagements">
           <div className="corporate-portfolio-grid">
-            {portfolioCards.map(({ copy, client }) => (
-              <div key={client.name} className="corporate-portfolio-card">
+            {portfolioCards.map(({ copy, client, media }, index) => (
+              <div key={index} className="corporate-portfolio-card">
                 <div className="corporate-portfolio-logo">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={client.logo} alt={client.name} width={240} height={90} loading="lazy" />
+                  {client.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={client.logo} alt={client.name} width={240} height={90} loading="lazy" />
+                  ) : media ? (
+                    <Media resource={media} size="240px" />
+                  ) : <span className="corporate-client-wordmark">{client.name}</span>}
                 </div>
-                <p className="corporate-portfolio-industry">{client.industry}</p>
+                {client.industry && <p className="corporate-portfolio-industry">{client.industry}</p>}
                 <RichText data={copy} enableGutter={false} className="corporate-service-copy" />
               </div>
             ))}
@@ -258,28 +265,39 @@ function splitExpertise(data: ExpertiseRichText) {
   return sections
 }
 
-const portfolioClients = [
+type PortfolioClient = { name: string; industry: string; logo?: string }
+const portfolioClients: PortfolioClient[] = [
   { name: 'Navy Federal Credit Union', industry: 'Financial Services', logo: '/company-clients/nfcu.png' },
-  { name: 'Wesco International', industry: 'Industrial Distribution', logo: '/company-clients/wesco.png' },
+  { name: 'Wesco International', industry: 'Industrial Distribution and Supply Chain', logo: '/company-clients/wesco.png' },
   { name: 'Department of Veterans Affairs', industry: 'Federal Government', logo: '/company-clients/va.webp' },
+  { name: 'Lam Research', industry: 'Semiconductor Technology' },
 ]
 
 function getPortfolioCards(layout: RequiredDataFromCollectionSlug<'pages'>['layout']) {
-  // Only replace the known imported layout. Preserve arbitrary CMS changes via fallback.
-  if (layout.length !== 5 || layout[1]?.blockType !== 'mediaBlock' || layout[3]?.blockType !== 'mediaBlock') return null
-  const cards: { copy: ExpertiseRichText; client: typeof portfolioClients[number] }[] = []
-  for (const [index, client] of portfolioClients.entries()) {
-    const block = layout[index * 2]
+  // One content block per client, optionally followed by a media block.
+  // Unknown layouts fall back to the ordinary CMS renderer without losing content.
+  const cards: { copy: ExpertiseRichText; client: PortfolioClient; media?: import('@/payload-types').Media }[] = []
+  for (let i = 0; i < layout.length; i++) {
+    const block = layout[i]
     if (block?.blockType !== 'content' || block.columns?.length !== 1 || block.columns[0].enableLink) return null
     const copy = block.columns[0].richText
     if (!copy) return null
     const first = copy.root.children[0]
     if (!first || first.type !== 'heading' || !('children' in first) || !Array.isArray(first.children)) return null
-    const label = first.children.map((child) => 'text' in child ? child.text : '').join('')
-    if (label !== client.name) return null
-    cards.push({ copy, client })
+    const label = first.children.map((child) => 'text' in child ? child.text : '').join('').trim()
+    if (!label) return null
+    const normalized = label.replace(/^U\.S\. /i, '').toLowerCase()
+    const client = portfolioClients.find((item) => item.name.toLowerCase() === normalized) ?? { name: label, industry: '' }
+    let media: import('@/payload-types').Media | undefined
+    const next = layout[i + 1]
+    if (next?.blockType === 'mediaBlock') {
+      if (!next.media || typeof next.media !== 'object' || !next.media.mimeType?.startsWith('image/')) return null
+      media = next.media
+      i++
+    }
+    cards.push({ copy, client, media })
   }
-  return cards
+  return cards.length ? cards : null
 }
 
 const teamPhotos: Record<string, { src: string; width: number; height: number }> = {
