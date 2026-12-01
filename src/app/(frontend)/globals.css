@@ -309,3 +309,14 @@ html[data-theme='light'] {
 @media (min-width: 1100px) { .corporate-client-grid { grid-template-columns: repeat(6,minmax(0,1fr)); } }
 .corporate-client-wordmark { color: #344d75; font-weight: 700; font-size: 1.15rem; text-align: center; }
 .corporate-portfolio-logo picture, .corporate-portfolio-logo > div { display: block; width: 100%; height: 100%; }
+
+/* Portfolio cards: logo first, compact and consistent with corporate branding. */
+.corporate-portfolio { max-width: 1120px; }
+.corporate-portfolio-grid { gap: 1.1rem; }
+.corporate-portfolio-card { padding: 1rem; border-radius: .9rem; box-shadow: none; }
+.corporate-portfolio-logo { height: clamp(165px, 24vw, 235px); border: 1px solid #e5e7eb; padding: 1rem; margin-bottom: .8rem; background: #fff; }
+.corporate-portfolio-logo img { max-width: 280px; width: 100%; height: 100%; object-fit: contain; }
+.corporate-portfolio-industry { font-weight: 500; letter-spacing: .015em; margin-bottom: .7rem; }
+.corporate-portfolio-name { color: #344d75; font-weight: 700; font-size: 1.18rem; margin: 0 0 .65rem; }
+.corporate-portfolio-card .corporate-service-copy { max-width: none; font-size: .95rem; }
+[data-theme='dark'] .corporate-portfolio-name { color: #a6d9f3; }
