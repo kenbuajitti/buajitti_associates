@@ -45,9 +45,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
 export const metadata: Metadata = {
   metadataBase: new URL(getServerSideURL()),
+  title: 'Buajitti & Associates | Enterprise IT & AI Consulting',
+  description: 'Enterprise technology consulting in Microsoft Dynamics 365, Power Platform, Azure, business intelligence and artificial intelligence.',
   openGraph: mergeOpenGraph(),
   twitter: {
     card: 'summary_large_image',
-    creator: '@payloadcms',
   },
 }

@@ -14,13 +14,13 @@ import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Payload Website Template` : 'Payload Website Template'
+  return doc?.title ? `${doc.title} | Buajitti & Associates` : 'Buajitti & Associates'
 }
 
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
   const url = getServerSideURL()
 
-  return doc?.slug ? `${url}/${doc.slug}` : url
+  return doc?.slug && doc.slug !== 'home' ? `${url.replace(/\/$/, '')}/${doc.slug}` : `${url.replace(/\/$/, '')}/`
 }
 
 export const plugins: Plugin[] = [

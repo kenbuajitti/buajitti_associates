@@ -1,49 +1,35 @@
 import type { Metadata } from 'next'
-
 import type { Media, Page, Post, Config } from '../payload-types'
-
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
 
+const siteName = 'Buajitti & Associates'
+const defaultDescription = 'Enterprise technology consulting in Microsoft Dynamics 365, Power Platform, Azure, business intelligence and artificial intelligence.'
+
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
-
-  let url = serverUrl + '/website-template-OG.webp'
-
-  if (image && typeof image === 'object' && 'url' in image) {
-    const ogUrl = image.sizes?.og?.url
-
-    url = ogUrl ? serverUrl + ogUrl : serverUrl + image.url
-  }
-
-  return url
+  const path = image && typeof image === 'object' ? image.sizes?.og?.url || image.url : null
+  return new URL(path || '/company-clients/company-og.png', serverUrl).href
 }
 
 export const generateMeta = async (args: {
   doc: Partial<Page> | Partial<Post> | null
+  collection?: 'pages' | 'posts'
 }): Promise<Metadata> => {
-  const { doc } = args
-
+  const { doc, collection = 'pages' } = args
+  const title = doc?.meta?.title?.trim() || (doc?.title ? `${doc.title} | ${siteName}` : siteName)
+  const description = doc?.meta?.description?.trim() || defaultDescription
   const ogImage = getImageURL(doc?.meta?.image)
-
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
+  const slug = doc?.slug
+  const path = collection === 'posts' && slug ? `/posts/${slug}` : slug && slug !== 'home' ? `/${slug}` : '/'
+  const url = new URL(path, getServerSideURL()).href
 
   return {
-    description: doc?.meta?.description,
-    openGraph: mergeOpenGraph({
-      description: doc?.meta?.description || '',
-      images: ogImage
-        ? [
-            {
-              url: ogImage,
-            },
-          ]
-        : undefined,
-      title,
-      url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
-    }),
     title,
+    description,
+    alternates: { canonical: url },
+    openGraph: mergeOpenGraph({ title, description, url, images: [{ url: ogImage }] }),
+    twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
+    ...(doc ? {} : { robots: { index: false, follow: false } }),
   }
 }
