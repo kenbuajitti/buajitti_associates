@@ -281,13 +281,22 @@ function portfolioText(node: unknown): string {
   return typeof n.text === 'string' ? n.text : Array.isArray(n.children) ? n.children.map(portfolioText).join('') : ''
 }
 
-function matchPortfolioClient(label: string) {
-  const name = label.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim()
-  if (/^lam research(?: nasdaq lrcx)?$/.test(name)) return portfolioClients[0]
-  if (/^(?:navy federal(?: credit union)?(?: nfcu)?|nfcu)$/.test(name)) return portfolioClients[1]
-  if (/^wesco(?: international)?(?: nyse wcc)?$/.test(name)) return portfolioClients[2]
-  if (/^(?:us |u s )?(?:department of )?veterans affairs(?: va)?$|^va$/.test(name)) return portfolioClients[3]
-  return undefined
+function normalizePortfolioLabel(label: string) {
+  return label.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
+function matchPortfolioClient(label: string, allowPrefix = false) {
+  const name = normalizePortfolioLabel(label)
+  const patterns = [
+    /^lam research(?: nasdaq lrcx)?/,
+    /^(?:navy federal(?: credit union)?(?: nfcu)?|nfcu)/,
+    /^wesco(?: international)?(?: nyse wcc)?/,
+    /^(?:(?:us |u s )?(?:department of )?veterans affairs(?: va)?|va)/,
+  ]
+  return portfolioClients.find((_, index) => {
+    const match = name.match(patterns[index])
+    return !!match && (match[0] === name || (allowPrefix && name[match[0].length] === ' '))
+  })
 }
 
 type PortfolioLayout = RequiredDataFromCollectionSlug<'pages'>['layout']
@@ -295,47 +304,62 @@ type PortfolioCard = { copy: ExpertiseRichText; client: PortfolioClient; media?:
 function getPortfolioCards(layout: PortfolioLayout) {
   const cards: PortfolioCard[] = []
   const extras: PortfolioLayout = []
-  // Accept headings or standalone client-name paragraphs, multiple columns,
-  // and multiple recognized clients in one rich-text field. Keep other blocks.
+  const mediaBlocks: import('@/payload-types').Media[] = []
   for (const block of layout) {
-    if (block.blockType !== 'content' || !block.columns?.length || block.columns.some((col) => col.enableLink || !col.richText)) continue
+    if (block.blockType === 'mediaBlock') {
+      if (block.media && typeof block.media === 'object' && block.media.mimeType?.startsWith('image/')) mediaBlocks.push(block.media)
+      continue
+    }
+    if (block.blockType !== 'content' || !block.columns?.length) {
+      extras.push(block)
+      continue
+    }
+    const unusedColumns: NonNullable<typeof block.columns> = []
     for (const col of block.columns) {
       const copy = col.richText
       if (!copy) continue
       let current: PortfolioCard | undefined
+      let matched = false
+      const unassigned: typeof copy.root.children = []
       for (const node of copy.root.children) {
         const label = portfolioText(node).trim()
-        const known = matchPortfolioClient(label)
         const heading = node.type === 'heading'
+        const exact = matchPortfolioClient(label)
+        // A client name may be a heading, plain paragraph, or the start of its overview.
+        const known = exact ?? ((!current || heading) ? matchPortfolioClient(label, true) : undefined)
         if (known || (!current && heading && label)) {
           const client = known ?? { name: label, industry: '' }
-          current = { client, copy: { ...copy, root: { ...copy.root, children: [] } } }
-          cards.push(current)
+          current = cards.find((card) => card.client.name === client.name)
+          if (!current) {
+            current = { client, copy: { ...copy, root: { ...copy.root, children: [] } } }
+            cards.push(current)
+          }
+          matched = true
+          // Keep descriptive paragraphs; only remove standalone client-name labels.
+          if (known && !exact) current.copy.root.children.push(node)
+          if (unassigned.length) current.copy.root.children.push(...unassigned.splice(0))
         } else if (current) {
           current.copy.root.children.push(node)
+        } else {
+          unassigned.push(node)
         }
       }
+      if (!matched) unusedColumns.push(col)
     }
+    if (unusedColumns.length) extras.push({ ...block, columns: unusedColumns })
   }
   if (!cards.length) return null
-  // Known logos are static; match uploaded media by alt/filename regardless of order.
-  // Unrecognized media immediately after a new client can supply its logo.
-  let preceding: PortfolioCard | undefined
-  for (const block of layout) {
-    if (block.blockType === 'content') {
-      const labels = (block.columns ?? []).flatMap((col) => col.richText?.root.children.map(portfolioText) ?? [])
-      const matches = cards.filter((card) => labels.some((label) => (matchPortfolioClient(label)?.name ?? label.trim()) === card.client.name))
-      preceding = matches[matches.length - 1]
-      // Preserve blocks that are not wholly recognized as client descriptions.
-      if (!matches.length || block.columns?.some((col) => col.enableLink || !col.richText || !col.richText.root.children.some((n) => cards.some((card) => (matchPortfolioClient(portfolioText(n))?.name ?? portfolioText(n).trim()) === card.client.name)))) extras.push(block)
-    } else if (block.blockType === 'mediaBlock' && block.media && typeof block.media === 'object' && block.media.mimeType?.startsWith('image/')) {
-      const media = block.media
-      const hint = `${media.alt ?? ''} ${media.filename ?? ''}`.toLowerCase()
-      const known = /lam research|lam-research/.test(hint) ? portfolioClients[0] : /navy federal|navy-federal|nfcu/.test(hint) ? portfolioClients[1] : /wesco/.test(hint) ? portfolioClients[2] : /veterans affairs|veterans-affairs|\bva\b/.test(hint) ? portfolioClients[3] : undefined
-      if (known && cards.some((card) => card.client.name === known.name)) continue
-      if (preceding && !preceding.client.logo && !preceding.media) preceding.media = media
-      else if (!preceding?.client.logo) extras.push(block)
-    } else extras.push(block)
+  // Use the known static logos. For future clients, only accept explicitly named media.
+  // Never display orphaned media blocks (e.g. an accidentally selected team portrait).
+  for (const card of cards) {
+    if (card.client.logo) continue
+    const name = normalizePortfolioLabel(card.client.name)
+    if (!name) continue
+    card.media = mediaBlocks.find((media) => {
+      const alt = normalizePortfolioLabel(media.alt ?? '')
+      const filename = normalizePortfolioLabel((media.filename ?? '').replace(/\.[^.]+$/, ''))
+      return alt === name || alt === `${name} logo` || filename === name || filename === `${name} logo`
+    })
   }
   const rank = (card: PortfolioCard) => {
     const index = portfolioClients.findIndex((client) => client.name === card.client.name)
