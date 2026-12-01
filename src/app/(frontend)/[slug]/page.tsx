@@ -282,7 +282,7 @@ function portfolioText(node: unknown): string {
 }
 
 function normalizePortfolioLabel(label: string) {
-  return label.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  return label.normalize('NFKC').toLowerCase().replace(/[\u200B-\u200D\uFEFF\u00AD]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
 }
 
 function matchPortfolioClient(label: string, allowPrefix = false) {
@@ -305,7 +305,10 @@ function getPortfolioCards(layout: PortfolioLayout) {
   const cards: PortfolioCard[] = []
   const extras: PortfolioLayout = []
   const mediaBlocks: import('@/payload-types').Media[] = []
-  for (const block of layout) {
+  for (const original of layout) {
+    const block: PortfolioLayout[number] = original.blockType === 'cta' && original.richText
+      ? { blockType: 'content' as const, blockName: original.blockName, columns: [{ richText: original.richText }] }
+      : original
     if (block.blockType === 'mediaBlock') {
       if (block.media && typeof block.media === 'object' && block.media.mimeType?.startsWith('image/')) mediaBlocks.push(block.media)
       continue
@@ -318,16 +321,33 @@ function getPortfolioCards(layout: PortfolioLayout) {
     for (const col of block.columns) {
       const copy = col.richText
       if (!copy) continue
+      const nodes = copy.root.children
+      // Look across the entire column, not only its first heading or paragraph.
+      const fullText = normalizePortfolioLabel(nodes.map(portfolioText).join(' '))
+      const signatures = [/\blam research\b/, /\b(?:navy federal|nfcu)\b/, /\bwesco\b/, /\b(?:veterans affairs)\b/]
+      const candidates = portfolioClients.filter((_, i) => signatures[i].test(fullText))
+      const explicit = matchPortfolioClient(block.blockName ?? '')
+      const soleClient = explicit ?? (candidates.length === 1 ? candidates[0] : undefined)
+      if (soleClient) {
+        const body = nodes.filter((node) => {
+          const label = portfolioText(node).trim()
+          return label.length > 0 && matchPortfolioClient(label) !== soleClient
+        })
+        const existing = cards.find((card) => card.client.name === soleClient.name)
+        if (existing) existing.copy.root.children.push(...body)
+        else cards.push({ client: soleClient, copy: { ...copy, root: { ...copy.root, children: body } } })
+        continue
+      }
       let current: PortfolioCard | undefined
       let matched = false
       const unassigned: typeof copy.root.children = []
-      for (const node of copy.root.children) {
+      for (const node of nodes) {
         const label = portfolioText(node).trim()
+        if (!label) continue
         const heading = node.type === 'heading'
         const exact = matchPortfolioClient(label)
-        // A client name may be a heading, plain paragraph, or the start of its overview.
         const known = exact ?? ((!current || heading) ? matchPortfolioClient(label, true) : undefined)
-        if (known || (!current && heading && label)) {
+        if (known || (!current && heading)) {
           const client = known ?? { name: label, industry: '' }
           current = cards.find((card) => card.client.name === client.name)
           if (!current) {
@@ -335,7 +355,6 @@ function getPortfolioCards(layout: PortfolioLayout) {
             cards.push(current)
           }
           matched = true
-          // Keep descriptive paragraphs; only remove standalone client-name labels.
           if (known && !exact) current.copy.root.children.push(node)
           if (unassigned.length) current.copy.root.children.push(...unassigned.splice(0))
         } else if (current) {
