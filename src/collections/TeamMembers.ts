@@ -32,12 +32,12 @@ export const TeamMembers: CollectionConfig<'team-members'> = {
     },
     {
       name: 'linkedinUrl', label: 'LinkedIn URL', type: 'text',
-      validate: (value) => !value || (typeof value === 'string' && safeLinkedInUrl(value)) ? true : 'Enter a valid https:// LinkedIn URL.',
+      validate: (value: unknown) => !value || (typeof value === 'string' && safeLinkedInUrl(value)) ? true : 'Enter a valid https:// LinkedIn URL.',
     },
     { name: 'specializations', type: 'text' },
     {
       name: 'displayOrder', type: 'number', required: true, defaultValue: 100, min: 0,
-      validate: (value) => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+      validate: (value: unknown) => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
         ? true : 'Enter a non-negative whole number.',
       admin: { description: 'Lower numbers appear first on the Team page.' },
     },
