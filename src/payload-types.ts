@@ -72,6 +72,7 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
+    'team-members': TeamMember;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -94,6 +95,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -984,6 +986,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'team-members';
+        value: number | TeamMember;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null)
@@ -1810,4 +1816,30 @@ export interface Auth {
 
 declare module 'payload' {
   export interface GeneratedTypes extends Config {}
+}
+/** Team member collection. Regenerate using pnpm generate:types. */
+export interface TeamMember {
+  id: number;
+  name: string;
+  position: string;
+  biography?: Media['caption'];
+  photograph?: (number | null) | Media;
+  linkedinUrl?: string | null;
+  specializations?: string | null;
+  displayOrder: number;
+  active: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+export interface TeamMembersSelect<T extends boolean = true> {
+  name?: T;
+  position?: T;
+  biography?: T;
+  photograph?: T;
+  linkedinUrl?: T;
+  specializations?: T;
+  displayOrder?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }

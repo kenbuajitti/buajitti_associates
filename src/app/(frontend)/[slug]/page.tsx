@@ -4,6 +4,8 @@ import { PayloadRedirects } from '@/components/PayloadRedirects'
 import configPromise from '@payload-config'
 import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
 import { draftMode } from 'next/headers'
+import { connection } from 'next/server'
+import { TeamDirectory } from '@/components/TeamDirectory'
 import React, { cache } from 'react'
 import { homeStatic } from '@/endpoints/seed/home-static'
 
@@ -54,6 +56,8 @@ export default async function Page({ params: paramsPromise }: Args) {
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
   const url = '/' + decodedSlug
+  // Read team records on each request, including changes to media and visibility.
+  if (decodedSlug === 'team') await connection()
   let page: RequiredDataFromCollectionSlug<'pages'> | null
 
   page = await queryPageBySlug({
@@ -86,7 +90,7 @@ export default async function Page({ params: paramsPromise }: Args) {
     && layout[0].columns?.length === 1 && !layout[0].columns[0].enableLink
     ? layout[0].columns[0].richText : null
   const contactPage = decodedSlug === 'contact' && layout?.[0]?.blockType === 'content' && layout[1]?.blockType === 'formBlock'
-  const teamCards = decodedSlug === 'team' ? getTeamCards(layout) : null
+  const isTeamPage = decodedSlug === 'team'
   const portfolioCards = decodedSlug === 'portfolio' ? getPortfolioCards(layout) : null
 
   return (
@@ -190,25 +194,8 @@ export default async function Page({ params: paramsPromise }: Args) {
           </section>
           <RenderBlocks blocks={layout.slice(1)} />
         </>
-      ) : teamCards ? (
-        <section className="container corporate-team" aria-label="Management team">
-          <div className="corporate-team-grid">
-            {teamCards.map(({ copy, media }, index) => {
-              const staticPhoto = media.alt ? teamPhotos[media.alt] : undefined
-              return (
-              <div key={index} className="corporate-team-card">
-                <div className={`corporate-team-photo${index === 0 ? ' corporate-team-photo-tight' : ''}`}>
-                  {staticPhoto ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={staticPhoto.src} alt={media.alt ?? ""} width={staticPhoto.width} height={staticPhoto.height} className="corporate-team-image" loading="eager" fetchPriority="high" />
-                  ) : <Media resource={media} imgClassName="corporate-team-image" size="(max-width: 640px) 240px, 280px" />}
-                </div>
-                <RichText data={copy} enableGutter={false} className="corporate-service-copy" />
-              </div>
-              )
-            })}
-          </div>
-        </section>
+      ) : isTeamPage ? (
+        <TeamDirectory />
       ) : portfolioCards ? (
         <section className="container corporate-portfolio" aria-label="Selected client engagements">
           <div className="corporate-portfolio-grid">
@@ -386,26 +373,6 @@ function getPortfolioCards(layout: PortfolioLayout) {
   }
   cards.sort((a, b) => rank(a) - rank(b))
   return { cards, extras }
-}
-
-const teamPhotos: Record<string, { src: string; width: number; height: number }> = {
-  'Ken Buajitti': { src: '/company-clients/ken-portrait.webp', width: 578, height: 765 },
-  'Sanjeev Bastodkar': { src: '/company-clients/sanjeev-portrait.webp', width: 516, height: 640 },
-}
-
-function getTeamCards(layout: RequiredDataFromCollectionSlug<'pages'>['layout']) {
-  if (!layout.length || layout.length % 2 !== 0) return null
-  const cards: { copy: ExpertiseRichText; media: import('@/payload-types').Media }[] = []
-  for (let i = 0; i < layout.length; i += 2) {
-    const block = layout[i]
-    const photo = layout[i + 1]
-    if (block?.blockType !== 'content' || block.columns?.length !== 1 || block.columns[0].enableLink) return null
-    const copy = block.columns[0].richText
-    if (!copy || photo?.blockType !== 'mediaBlock' || !photo.media || typeof photo.media !== 'object') return null
-    if (!photo.media.mimeType?.startsWith('image/')) return null
-    cards.push({ copy, media: photo.media })
-  }
-  return cards
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
