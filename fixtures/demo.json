@@ -1,0 +1,1931 @@
+{
+  "categories": [
+    {
+      "id": "identity",
+      "name": "Personal & Identity",
+      "icon": "▣",
+      "desc": "Identity, addresses and vital records"
+    },
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "icon": "◎",
+      "desc": "Family, friends and professional contacts"
+    },
+    {
+      "id": "finance",
+      "name": "Financial",
+      "icon": "▤",
+      "desc": "Banking, investments, pensions and liabilities"
+    },
+    {
+      "id": "property",
+      "name": "Property & Valuables",
+      "icon": "⌂",
+      "desc": "Real estate, leases, vehicles and high-value items"
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "icon": "▥",
+      "desc": "Contracts, payroll, invoices and corporate records"
+    },
+    {
+      "id": "medical",
+      "name": "Medical",
+      "icon": "✚",
+      "desc": "Records, medications and care"
+    },
+    {
+      "id": "tax",
+      "name": "Tax",
+      "icon": "▧",
+      "desc": "Personal and business tax documents"
+    },
+    {
+      "id": "accounts",
+      "name": "Digital Accounts",
+      "icon": "⌘",
+      "desc": "Apps, credential references and online access"
+    },
+    {
+      "id": "subscriptions",
+      "name": "Subscriptions",
+      "icon": "◴",
+      "desc": "Memberships and recurring payments"
+    },
+    {
+      "id": "estate",
+      "name": "Estate & Executors",
+      "icon": "◇",
+      "desc": "Will, insurance and executor instructions"
+    },
+    {
+      "id": "career",
+      "name": "Career",
+      "icon": "▦",
+      "desc": "Employment, resumes and qualifications"
+    },
+    {
+      "id": "household",
+      "name": "Household",
+      "icon": "◫",
+      "desc": "Warranties, expenses and recipes"
+    }
+  ],
+  "types": [
+    {
+      "id": "identity-doc",
+      "cat": "identity",
+      "name": "Identity document",
+      "fields": [
+        {
+          "key": "Document type",
+          "label": "Document type",
+          "kind": "text"
+        },
+        {
+          "key": "Issuing country",
+          "label": "Issuing country",
+          "kind": "text"
+        },
+        {
+          "key": "Reference (masked)",
+          "label": "Reference (masked)",
+          "kind": "text"
+        },
+        {
+          "key": "Issued",
+          "label": "Issued",
+          "kind": "date"
+        },
+        {
+          "key": "Expires",
+          "label": "Expires",
+          "kind": "date"
+        },
+        {
+          "key": "Original location",
+          "label": "Original location",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "address",
+      "cat": "identity",
+      "name": "Address history",
+      "fields": [
+        {
+          "key": "Address",
+          "label": "Address",
+          "kind": "text"
+        },
+        {
+          "key": "City",
+          "label": "City",
+          "kind": "text"
+        },
+        {
+          "key": "Country",
+          "label": "Country",
+          "kind": "text"
+        },
+        {
+          "key": "From",
+          "label": "From",
+          "kind": "date"
+        },
+        {
+          "key": "To",
+          "label": "To",
+          "kind": "date"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "contact",
+      "cat": "contacts",
+      "name": "Contact",
+      "fields": [
+        {
+          "key": "Relationship",
+          "label": "Relationship",
+          "kind": "text"
+        },
+        {
+          "key": "Organization",
+          "label": "Organization",
+          "kind": "text"
+        },
+        {
+          "key": "Email",
+          "label": "Email",
+          "kind": "email"
+        },
+        {
+          "key": "Phone",
+          "label": "Phone",
+          "kind": "text"
+        },
+        {
+          "key": "Address",
+          "label": "Address",
+          "kind": "text"
+        },
+        {
+          "key": "Birthday",
+          "label": "Birthday",
+          "kind": "date"
+        },
+        {
+          "key": "Notify executor",
+          "label": "Notify executor",
+          "kind": "checkbox"
+        },
+        {
+          "key": "Notification priority",
+          "label": "Notification priority",
+          "kind": "select:Immediate|Within one week|As needed"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "bank",
+      "cat": "finance",
+      "name": "Bank account",
+      "fields": [
+        {
+          "key": "Institution",
+          "label": "Institution",
+          "kind": "text"
+        },
+        {
+          "key": "Account type",
+          "label": "Account type",
+          "kind": "text"
+        },
+        {
+          "key": "Account reference (masked)",
+          "label": "Account reference (masked)",
+          "kind": "text"
+        },
+        {
+          "key": "Routing reference (masked)",
+          "label": "Routing reference (masked)",
+          "kind": "text"
+        },
+        {
+          "key": "Balance",
+          "label": "Balance",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "select:USD|CAD|EUR|GBP|Other"
+        },
+        {
+          "key": "As of",
+          "label": "As of",
+          "kind": "date"
+        },
+        {
+          "key": "Ownership",
+          "label": "Ownership",
+          "kind": "select:Personal|Corporate|Joint"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "investment",
+      "cat": "finance",
+      "name": "Investment portfolio",
+      "fields": [
+        {
+          "key": "Institution",
+          "label": "Institution",
+          "kind": "text"
+        },
+        {
+          "key": "Portfolio link",
+          "label": "Portfolio link",
+          "kind": "url"
+        },
+        {
+          "key": "Account reference (masked)",
+          "label": "Account reference (masked)",
+          "kind": "text"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Balance",
+          "label": "Balance",
+          "kind": "number"
+        },
+        {
+          "key": "As of",
+          "label": "As of",
+          "kind": "date"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "pension",
+      "cat": "finance",
+      "name": "Pension",
+      "fields": [
+        {
+          "key": "Provider",
+          "label": "Provider",
+          "kind": "text"
+        },
+        {
+          "key": "Country",
+          "label": "Country",
+          "kind": "text"
+        },
+        {
+          "key": "Monthly amount",
+          "label": "Monthly amount",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Contact",
+          "label": "Contact",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "real-estate",
+      "cat": "property",
+      "name": "Real estate",
+      "fields": [
+        {
+          "key": "Address",
+          "label": "Address",
+          "kind": "text"
+        },
+        {
+          "key": "Country",
+          "label": "Country",
+          "kind": "text"
+        },
+        {
+          "key": "Estimated value",
+          "label": "Estimated value",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Mortgage",
+          "label": "Mortgage",
+          "kind": "number"
+        },
+        {
+          "key": "Ownership",
+          "label": "Ownership",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "lease",
+      "cat": "property",
+      "name": "Lease",
+      "fields": [
+        {
+          "key": "Property",
+          "label": "Property",
+          "kind": "text"
+        },
+        {
+          "key": "Lessor",
+          "label": "Lessor",
+          "kind": "text"
+        },
+        {
+          "key": "Monthly rent",
+          "label": "Monthly rent",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Starts",
+          "label": "Starts",
+          "kind": "date"
+        },
+        {
+          "key": "Expires",
+          "label": "Expires",
+          "kind": "date"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "asset",
+      "cat": "property",
+      "name": "High-value item",
+      "fields": [
+        {
+          "key": "Item type",
+          "label": "Item type",
+          "kind": "text"
+        },
+        {
+          "key": "Manufacturer / artist",
+          "label": "Manufacturer / artist",
+          "kind": "text"
+        },
+        {
+          "key": "Serial reference (masked)",
+          "label": "Serial reference (masked)",
+          "kind": "text"
+        },
+        {
+          "key": "Purchase price",
+          "label": "Purchase price",
+          "kind": "number"
+        },
+        {
+          "key": "Estimated value",
+          "label": "Estimated value",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Location",
+          "label": "Location",
+          "kind": "text"
+        },
+        {
+          "key": "Purchase date",
+          "label": "Purchase date",
+          "kind": "date"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "contract",
+      "cat": "business",
+      "name": "Contract",
+      "fields": [
+        {
+          "key": "Counterparty",
+          "label": "Counterparty",
+          "kind": "text"
+        },
+        {
+          "key": "Effective date",
+          "label": "Effective date",
+          "kind": "date"
+        },
+        {
+          "key": "Expires",
+          "label": "Expires",
+          "kind": "date"
+        },
+        {
+          "key": "Value",
+          "label": "Value",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Status",
+          "label": "Status",
+          "kind": "select:Active|Completed|Pending"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "invoice",
+      "cat": "business",
+      "name": "Invoice",
+      "fields": [
+        {
+          "key": "Client",
+          "label": "Client",
+          "kind": "text"
+        },
+        {
+          "key": "Invoice reference",
+          "label": "Invoice reference",
+          "kind": "text"
+        },
+        {
+          "key": "Amount",
+          "label": "Amount",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Due date",
+          "label": "Due date",
+          "kind": "date"
+        },
+        {
+          "key": "Payment status",
+          "label": "Payment status",
+          "kind": "select:Outstanding|Paid|Draft"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "accounting",
+      "cat": "business",
+      "name": "Accounting / payroll service",
+      "fields": [
+        {
+          "key": "Provider",
+          "label": "Provider",
+          "kind": "text"
+        },
+        {
+          "key": "Website",
+          "label": "Website",
+          "kind": "url"
+        },
+        {
+          "key": "Company",
+          "label": "Company",
+          "kind": "text"
+        },
+        {
+          "key": "User ID (sample)",
+          "label": "User ID (sample)",
+          "kind": "text"
+        },
+        {
+          "key": "Credential reference",
+          "label": "Credential reference",
+          "kind": "text"
+        },
+        {
+          "key": "Contact",
+          "label": "Contact",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "corporate",
+      "cat": "business",
+      "name": "Business ownership",
+      "fields": [
+        {
+          "key": "Company",
+          "label": "Company",
+          "kind": "text"
+        },
+        {
+          "key": "Jurisdiction",
+          "label": "Jurisdiction",
+          "kind": "text"
+        },
+        {
+          "key": "Ownership",
+          "label": "Ownership",
+          "kind": "text"
+        },
+        {
+          "key": "Registration reference (masked)",
+          "label": "Registration reference (masked)",
+          "kind": "text"
+        },
+        {
+          "key": "Contact",
+          "label": "Contact",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "medical",
+      "cat": "medical",
+      "name": "Medical record",
+      "fields": [
+        {
+          "key": "Record type",
+          "label": "Record type",
+          "kind": "text"
+        },
+        {
+          "key": "Provider",
+          "label": "Provider",
+          "kind": "text"
+        },
+        {
+          "key": "Record date",
+          "label": "Record date",
+          "kind": "date"
+        },
+        {
+          "key": "Summary",
+          "label": "Summary",
+          "kind": "textarea"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "medication",
+      "cat": "medical",
+      "name": "Medication",
+      "fields": [
+        {
+          "key": "Medicine",
+          "label": "Medicine",
+          "kind": "text"
+        },
+        {
+          "key": "Dosage",
+          "label": "Dosage",
+          "kind": "text"
+        },
+        {
+          "key": "Frequency",
+          "label": "Frequency",
+          "kind": "text"
+        },
+        {
+          "key": "Prescriber",
+          "label": "Prescriber",
+          "kind": "text"
+        },
+        {
+          "key": "Started",
+          "label": "Started",
+          "kind": "date"
+        },
+        {
+          "key": "Status",
+          "label": "Status",
+          "kind": "select:Current|Discontinued"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "taxinfo",
+      "cat": "tax",
+      "name": "Tax information",
+      "fields": [
+        {
+          "key": "Tax year",
+          "label": "Tax year",
+          "kind": "number"
+        },
+        {
+          "key": "Jurisdiction",
+          "label": "Jurisdiction",
+          "kind": "text"
+        },
+        {
+          "key": "Document type",
+          "label": "Document type",
+          "kind": "text"
+        },
+        {
+          "key": "Employer",
+          "label": "Employer",
+          "kind": "text"
+        },
+        {
+          "key": "Income",
+          "label": "Income",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "taxreturn",
+      "cat": "tax",
+      "name": "Tax return",
+      "fields": [
+        {
+          "key": "Tax year",
+          "label": "Tax year",
+          "kind": "number"
+        },
+        {
+          "key": "Jurisdiction",
+          "label": "Jurisdiction",
+          "kind": "text"
+        },
+        {
+          "key": "Return type",
+          "label": "Return type",
+          "kind": "select:Personal|Corporate"
+        },
+        {
+          "key": "Filed date",
+          "label": "Filed date",
+          "kind": "date"
+        },
+        {
+          "key": "Preparer",
+          "label": "Preparer",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "account",
+      "cat": "accounts",
+      "name": "Application / online account",
+      "fields": [
+        {
+          "key": "Service",
+          "label": "Service",
+          "kind": "text"
+        },
+        {
+          "key": "Website",
+          "label": "Website",
+          "kind": "url"
+        },
+        {
+          "key": "User ID (sample)",
+          "label": "User ID (sample)",
+          "kind": "text"
+        },
+        {
+          "key": "Credential reference",
+          "label": "Credential reference",
+          "kind": "text"
+        },
+        {
+          "key": "Purpose",
+          "label": "Purpose",
+          "kind": "textarea"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "subscription",
+      "cat": "subscriptions",
+      "name": "Subscription / membership",
+      "fields": [
+        {
+          "key": "Provider",
+          "label": "Provider",
+          "kind": "text"
+        },
+        {
+          "key": "Amount",
+          "label": "Amount",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Billing frequency",
+          "label": "Billing frequency",
+          "kind": "select:Monthly|Annual|Quarterly"
+        },
+        {
+          "key": "Renews",
+          "label": "Renews",
+          "kind": "date"
+        },
+        {
+          "key": "Cancel instructions",
+          "label": "Cancel instructions",
+          "kind": "textarea"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "will",
+      "cat": "estate",
+      "name": "Estate document",
+      "fields": [
+        {
+          "key": "Document type",
+          "label": "Document type",
+          "kind": "text"
+        },
+        {
+          "key": "Signed date",
+          "label": "Signed date",
+          "kind": "date"
+        },
+        {
+          "key": "Original location",
+          "label": "Original location",
+          "kind": "text"
+        },
+        {
+          "key": "Attorney",
+          "label": "Attorney",
+          "kind": "text"
+        },
+        {
+          "key": "Version",
+          "label": "Version",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "insurance",
+      "cat": "estate",
+      "name": "Insurance policy",
+      "fields": [
+        {
+          "key": "Provider",
+          "label": "Provider",
+          "kind": "text"
+        },
+        {
+          "key": "Policy type",
+          "label": "Policy type",
+          "kind": "text"
+        },
+        {
+          "key": "Policy reference (masked)",
+          "label": "Policy reference (masked)",
+          "kind": "text"
+        },
+        {
+          "key": "Coverage",
+          "label": "Coverage",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Premium",
+          "label": "Premium",
+          "kind": "number"
+        },
+        {
+          "key": "Expires",
+          "label": "Expires",
+          "kind": "date"
+        },
+        {
+          "key": "Beneficiaries",
+          "label": "Beneficiaries",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "executor-note",
+      "cat": "estate",
+      "name": "Executor instruction",
+      "fields": [
+        {
+          "key": "Priority",
+          "label": "Priority",
+          "kind": "select:Immediate|Within one week|Within one month|As needed"
+        },
+        {
+          "key": "Action",
+          "label": "Action",
+          "kind": "textarea"
+        },
+        {
+          "key": "Related contact",
+          "label": "Related contact",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "employment",
+      "cat": "career",
+      "name": "Employment history",
+      "fields": [
+        {
+          "key": "Employer",
+          "label": "Employer",
+          "kind": "text"
+        },
+        {
+          "key": "Role",
+          "label": "Role",
+          "kind": "text"
+        },
+        {
+          "key": "Location",
+          "label": "Location",
+          "kind": "text"
+        },
+        {
+          "key": "From",
+          "label": "From",
+          "kind": "date"
+        },
+        {
+          "key": "To",
+          "label": "To",
+          "kind": "date"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "resume",
+      "cat": "career",
+      "name": "Resume",
+      "fields": [
+        {
+          "key": "Specialization",
+          "label": "Specialization",
+          "kind": "text"
+        },
+        {
+          "key": "Version",
+          "label": "Version",
+          "kind": "text"
+        },
+        {
+          "key": "Updated",
+          "label": "Updated",
+          "kind": "date"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "warranty",
+      "cat": "household",
+      "name": "Warranty",
+      "fields": [
+        {
+          "key": "Product",
+          "label": "Product",
+          "kind": "text"
+        },
+        {
+          "key": "Retailer",
+          "label": "Retailer",
+          "kind": "text"
+        },
+        {
+          "key": "Purchase date",
+          "label": "Purchase date",
+          "kind": "date"
+        },
+        {
+          "key": "Expires",
+          "label": "Expires",
+          "kind": "date"
+        },
+        {
+          "key": "Support contact",
+          "label": "Support contact",
+          "kind": "text"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "receipt",
+      "cat": "household",
+      "name": "Expense receipt",
+      "fields": [
+        {
+          "key": "Merchant",
+          "label": "Merchant",
+          "kind": "text"
+        },
+        {
+          "key": "Purchase date",
+          "label": "Purchase date",
+          "kind": "date"
+        },
+        {
+          "key": "Amount",
+          "label": "Amount",
+          "kind": "number"
+        },
+        {
+          "key": "Currency",
+          "label": "Currency",
+          "kind": "text"
+        },
+        {
+          "key": "Category",
+          "label": "Category",
+          "kind": "text"
+        },
+        {
+          "key": "Ownership",
+          "label": "Ownership",
+          "kind": "select:Personal|Corporate"
+        }
+      ],
+      "version": 1
+    },
+    {
+      "id": "recipe",
+      "cat": "household",
+      "name": "Recipe",
+      "fields": [
+        {
+          "key": "Cuisine",
+          "label": "Cuisine",
+          "kind": "text"
+        },
+        {
+          "key": "Servings",
+          "label": "Servings",
+          "kind": "number"
+        },
+        {
+          "key": "Ingredients",
+          "label": "Ingredients",
+          "kind": "textarea"
+        },
+        {
+          "key": "Method",
+          "label": "Method",
+          "kind": "textarea"
+        }
+      ],
+      "version": 1
+    }
+  ],
+  "records": [
+    {
+      "id": "r1",
+      "type": "identity-doc",
+      "title": "Sample passport",
+      "values": {
+        "Document type": "Passport",
+        "Issuing country": "United States",
+        "Reference (masked)": "DEMO••••",
+        "Issued": "2023-03-10",
+        "Expires": "2033-03-09",
+        "Original location": "Home document safe"
+      },
+      "notes": "Fictional reference only.",
+      "executor": true,
+      "sensitivity": "Restricted",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r2",
+      "type": "identity-doc",
+      "title": "Driver’s license",
+      "values": {
+        "Document type": "Driver’s license",
+        "Issuing country": "United States",
+        "Reference (masked)": "DEMO••42",
+        "Expires": "2029-06-12",
+        "Original location": "Wallet"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Restricted",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r43",
+      "type": "identity-doc",
+      "title": "Sample green card",
+      "values": {
+        "Document type": "Green card",
+        "Issuing country": "United States",
+        "Reference (masked)": "DEMO••GC",
+        "Issued": "2024-05-01",
+        "Expires": "2034-04-30",
+        "Original location": "Home document safe"
+      },
+      "notes": "Fictional reference only.",
+      "executor": true,
+      "sensitivity": "Restricted",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r3",
+      "type": "identity-doc",
+      "title": "Birth certificate",
+      "values": {
+        "Document type": "Birth certificate",
+        "Issuing country": "Canada",
+        "Original location": "Bank safe deposit box"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r4",
+      "type": "address",
+      "title": "Previous residence",
+      "values": {
+        "Address": "123 Example Avenue",
+        "City": "Sample City",
+        "Country": "Canada",
+        "From": "2000-08-01",
+        "To": "2018-04-30"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r5",
+      "type": "contact",
+      "title": "Jordan Lee",
+      "values": {
+        "Relationship": "Son / co-executor",
+        "Email": "jordan@example.test",
+        "Phone": "555-0101",
+        "Notify executor": true,
+        "Notification priority": "Immediate"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r6",
+      "type": "contact",
+      "title": "Taylor Lee",
+      "values": {
+        "Relationship": "Son / co-executor",
+        "Email": "taylor@example.test",
+        "Phone": "555-0102",
+        "Notify executor": true,
+        "Notification priority": "Immediate"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r7",
+      "type": "contact",
+      "title": "Morgan Park",
+      "values": {
+        "Relationship": "Estate lawyer",
+        "Organization": "Example Legal",
+        "Email": "lawyer@example.test",
+        "Phone": "555-0103",
+        "Notify executor": true,
+        "Notification priority": "Immediate"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r8",
+      "type": "contact",
+      "title": "Dr. Avery Chen",
+      "values": {
+        "Relationship": "Primary care physician",
+        "Organization": "Sample Health Clinic",
+        "Email": "clinic@example.test",
+        "Phone": "555-0104",
+        "Notify executor": false
+      },
+      "notes": "",
+      "executor": false,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r9",
+      "type": "contact",
+      "title": "Dr. Riley Smith",
+      "values": {
+        "Relationship": "Dentist",
+        "Organization": "Sample Dental",
+        "Phone": "555-0105",
+        "Notify executor": false
+      },
+      "notes": "",
+      "executor": false,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r10",
+      "type": "contact",
+      "title": "Casey Rivera",
+      "values": {
+        "Relationship": "Client / business contact",
+        "Organization": "Example Consulting Client",
+        "Email": "client@example.test",
+        "Notify executor": true,
+        "Notification priority": "Within one week"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r11",
+      "type": "contact",
+      "title": "Jamie Bell",
+      "values": {
+        "Relationship": "Friend",
+        "Email": "friend@example.test",
+        "Notify executor": true,
+        "Notification priority": "As needed"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r12",
+      "type": "bank",
+      "title": "Personal checking",
+      "values": {
+        "Institution": "Example Bank",
+        "Account type": "Checking",
+        "Account reference (masked)": "•••• 6201",
+        "Routing reference (masked)": "DEMO ONLY",
+        "Balance": 12500,
+        "Currency": "USD",
+        "As of": "2026-12-01",
+        "Ownership": "Personal"
+      },
+      "notes": "Contact bank for formal estate access.",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r13",
+      "type": "bank",
+      "title": "Canadian savings",
+      "values": {
+        "Institution": "Sample Canadian Bank",
+        "Account type": "Savings",
+        "Account reference (masked)": "•••• 1083",
+        "Routing reference (masked)": "DEMO ONLY",
+        "Balance": 8400,
+        "Currency": "CAD",
+        "As of": "2026-12-01",
+        "Ownership": "Personal"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r14",
+      "type": "investment",
+      "title": "Retirement portfolio",
+      "values": {
+        "Institution": "Example Brokerage",
+        "Portfolio link": "https://example.test",
+        "Account reference (masked)": "•••• 9014",
+        "Currency": "USD",
+        "Balance": 128000,
+        "As of": "2026-12-01"
+      },
+      "notes": "Fictional balance, not investment advice.",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r15",
+      "type": "pension",
+      "title": "Canadian pension",
+      "values": {
+        "Provider": "Sample Pension Authority",
+        "Country": "Canada",
+        "Monthly amount": 850,
+        "Currency": "CAD",
+        "Contact": "Use official provider portal"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r16",
+      "type": "real-estate",
+      "title": "Rental property",
+      "values": {
+        "Address": "21 Example Lane",
+        "Country": "Canada",
+        "Estimated value": 310000,
+        "Currency": "CAD",
+        "Mortgage": 100000,
+        "Ownership": "Personal"
+      },
+      "notes": "Gather lease and property management records.",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r17",
+      "type": "lease",
+      "title": "Rental lease",
+      "values": {
+        "Property": "21 Example Lane",
+        "Lessor": "Demo Owner",
+        "Monthly rent": 1450,
+        "Currency": "CAD",
+        "Starts": "2026-02-01",
+        "Expires": "2027-01-31"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r18",
+      "type": "asset",
+      "title": "2018 sample vehicle",
+      "values": {
+        "Item type": "Vehicle",
+        "Manufacturer / artist": "Example Motors",
+        "Serial reference (masked)": "DEMO VIN",
+        "Purchase price": 18500,
+        "Estimated value": 9500,
+        "Currency": "USD",
+        "Location": "Garage",
+        "Purchase date": "2020-10-17"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r19",
+      "type": "asset",
+      "title": "Original landscape painting",
+      "values": {
+        "Item type": "Artwork",
+        "Manufacturer / artist": "Fictional artist",
+        "Estimated value": 2300,
+        "Currency": "USD",
+        "Location": "Living room"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r20",
+      "type": "asset",
+      "title": "Laptop computer",
+      "values": {
+        "Item type": "Electronics",
+        "Manufacturer / artist": "Sample laptop",
+        "Purchase price": 1200,
+        "Estimated value": 500,
+        "Currency": "USD",
+        "Location": "Home office"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r21",
+      "type": "contract",
+      "title": "Consulting agreement",
+      "values": {
+        "Counterparty": "Example Consulting Client",
+        "Effective date": "2026-11-01",
+        "Expires": "2027-05-01",
+        "Value": 24000,
+        "Currency": "USD",
+        "Status": "Active"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r22",
+      "type": "invoice",
+      "title": "November consulting invoice",
+      "values": {
+        "Client": "Example Consulting Client",
+        "Invoice reference": "DEMO-001",
+        "Amount": 9600,
+        "Currency": "USD",
+        "Due date": "2026-12-30",
+        "Payment status": "Outstanding"
+      },
+      "notes": "Contact client accounts payable.",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r23",
+      "type": "accounting",
+      "title": "Payroll administration",
+      "values": {
+        "Provider": "Gusto (example)",
+        "Website": "https://gusto.com",
+        "Company": "Example Consulting LLC",
+        "User ID (sample)": "demo@example.test",
+        "Credential reference": "Password manager → Demo Payroll",
+        "Contact": "Morgan Park"
+      },
+      "notes": "No actual credentials are stored.",
+      "executor": true,
+      "sensitivity": "Restricted",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r24",
+      "type": "corporate",
+      "title": "Example Consulting LLC",
+      "values": {
+        "Company": "Example Consulting LLC",
+        "Jurisdiction": "United States",
+        "Ownership": "100% demo owner",
+        "Registration reference (masked)": "DEMO••••",
+        "Contact": "Morgan Park"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r25",
+      "type": "medical",
+      "title": "Annual wellness report",
+      "values": {
+        "Record type": "Wellness visit",
+        "Provider": "Sample Health Clinic",
+        "Record date": "2026-09-12",
+        "Summary": "Fictional test record. See sample clinician contact."
+      },
+      "notes": "",
+      "executor": false,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r26",
+      "type": "medication",
+      "title": "Example medication",
+      "values": {
+        "Medicine": "Fictional Medication A",
+        "Dosage": "Sample only",
+        "Frequency": "As instructed",
+        "Prescriber": "Dr. Avery Chen",
+        "Started": "2026-08-01",
+        "Status": "Current"
+      },
+      "notes": "Not a real treatment record.",
+      "executor": false,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r27",
+      "type": "taxinfo",
+      "title": "2025 W-2",
+      "values": {
+        "Tax year": 2025,
+        "Jurisdiction": "United States",
+        "Document type": "W-2",
+        "Employer": "Example Systems",
+        "Income": 85000,
+        "Currency": "USD"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r28",
+      "type": "taxreturn",
+      "title": "2025 US personal return",
+      "values": {
+        "Tax year": 2025,
+        "Jurisdiction": "United States",
+        "Return type": "Personal",
+        "Filed date": "2026-04-06",
+        "Preparer": "Sample Tax Office"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r29",
+      "type": "account",
+      "title": "Domain registrar",
+      "values": {
+        "Service": "Example Domains",
+        "Website": "https://example.test",
+        "User ID (sample)": "demo@example.test",
+        "Credential reference": "Password manager → Demo Domains",
+        "Purpose": "Manage fictional business sites."
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Restricted",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r30",
+      "type": "account",
+      "title": "Personal email",
+      "values": {
+        "Service": "Example Mail",
+        "Website": "https://example.test",
+        "User ID (sample)": "demo@example.test",
+        "Credential reference": "Password manager → Demo Email",
+        "Purpose": "Contact correspondence."
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Restricted",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r31",
+      "type": "subscription",
+      "title": "Cloud storage subscription",
+      "values": {
+        "Provider": "Example Storage",
+        "Amount": 9.99,
+        "Currency": "USD",
+        "Billing frequency": "Monthly",
+        "Renews": "2026-12-28",
+        "Cancel instructions": "Review data retention before cancellation."
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r32",
+      "type": "subscription",
+      "title": "Community arts membership",
+      "values": {
+        "Provider": "Sample Arts Center",
+        "Amount": 80,
+        "Currency": "USD",
+        "Billing frequency": "Annual",
+        "Renews": "2027-02-15",
+        "Cancel instructions": "Contact membership office."
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r33",
+      "type": "will",
+      "title": "Last will and testament",
+      "values": {
+        "Document type": "Will",
+        "Signed date": "2026-06-01",
+        "Original location": "Estate lawyer custody",
+        "Attorney": "Morgan Park",
+        "Version": "Fictional draft"
+      },
+      "notes": "This is a sample record, not a valid will.",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r34",
+      "type": "insurance",
+      "title": "Term life policy",
+      "values": {
+        "Provider": "Example Life",
+        "Policy type": "Term life",
+        "Policy reference (masked)": "•••• 2020",
+        "Coverage": 100000,
+        "Currency": "USD",
+        "Premium": 125,
+        "Expires": "2030-06-01",
+        "Beneficiaries": "Two adult children"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Confidential",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r35",
+      "type": "executor-note",
+      "title": "Contact estate lawyer",
+      "values": {
+        "Priority": "Immediate",
+        "Action": "Contact the estate lawyer to confirm authority and the next steps. Obtain required official documentation.",
+        "Related contact": "Morgan Park"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r36",
+      "type": "executor-note",
+      "title": "Review business obligations",
+      "values": {
+        "Priority": "Within one week",
+        "Action": "Notify client, identify open invoices and review contractual obligations before closing accounts.",
+        "Related contact": "Casey Rivera"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r37",
+      "type": "executor-note",
+      "title": "Secure digital backups",
+      "values": {
+        "Priority": "Immediate",
+        "Action": "Locate the offline backup and arrange authorized recovery. Do not share recovery keys by email.",
+        "Related contact": "Jordan Lee and Taylor Lee"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r38",
+      "type": "employment",
+      "title": "Systems consultant",
+      "values": {
+        "Employer": "Example Systems",
+        "Role": "Systems Consultant",
+        "Location": "Nevada, US",
+        "From": "2019-01-01",
+        "To": "2025-12-31"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r39",
+      "type": "resume",
+      "title": "Consulting resume",
+      "values": {
+        "Specialization": "Enterprise systems and analytics",
+        "Version": "v3",
+        "Updated": "2026-11-01"
+      },
+      "notes": "",
+      "executor": false,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r40",
+      "type": "warranty",
+      "title": "Laptop warranty",
+      "values": {
+        "Product": "Sample laptop",
+        "Retailer": "Example Electronics",
+        "Purchase date": "2025-08-10",
+        "Expires": "2027-08-10",
+        "Support contact": "support@example.test"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r41",
+      "type": "receipt",
+      "title": "Office equipment receipt",
+      "values": {
+        "Merchant": "Example Office Supply",
+        "Purchase date": "2026-11-15",
+        "Amount": 180,
+        "Currency": "USD",
+        "Category": "Office equipment",
+        "Ownership": "Corporate"
+      },
+      "notes": "",
+      "executor": true,
+      "sensitivity": "Private",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    },
+    {
+      "id": "r42",
+      "type": "recipe",
+      "title": "Tomato lentil soup",
+      "values": {
+        "Cuisine": "Home cooking",
+        "Servings": 4,
+        "Ingredients": "Lentils, tomatoes, onion, garlic, stock, olive oil",
+        "Method": "Sauté onion and garlic. Add lentils, tomatoes and stock. Simmer until tender."
+      },
+      "notes": "",
+      "executor": false,
+      "sensitivity": "General",
+      "docs": [],
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "active": true,
+      "version": 1
+    }
+  ],
+  "checks": {},
+  "backupDate": null
+}

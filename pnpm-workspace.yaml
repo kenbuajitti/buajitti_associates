@@ -1,4 +1,2 @@
 allowBuilds:
   esbuild: true
-  bufferutil: true
-  sharp: true

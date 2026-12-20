@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Private Vault personal information and estate planning prototype"><meta name="robots" content="noindex,nofollow"><title>Private Vault</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="gate" class="auth-gate">
+  <section class="auth-card">
+    <div class="logo">◈</div><h1>Private Vault</h1>
+    <p class="muted" id="loginMessage" role="status">Connecting…</p>
+    <form onsubmit="signIn(event)">
+      <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+      <button type="submit" class="btn primary" id="signInButton">Sign in</button>
+    </form>
+    <p class="small-note">Prototype — fictional information only.</p>
+  </section>
+</div>
+<div id="shell" hidden>
+<aside id="sidebar"><div class="brand"><div class="logo">◈</div><div><strong>Private Vault</strong><small>PERSONAL WORKSPACE</small></div></div><div class="nav-section">WORKSPACE</div><nav id="primaryNav"></nav><div class="nav-section">YOUR RECORDS</div><nav id="categoryNav"></nav><div class="side-bottom"><div class="demo-label"><i></i> Sample data workspace</div><small>Prototype · not for real secrets</small></div></aside>
+<main><header><button class="mobile-menu" aria-label="Open menu" onclick="toggleSidebar()">☰</button><div id="breadcrumb">Workspace <span>/</span> Overview</div><div class="header-right"><span class="private" id="connection">Connecting…</span><button class="btn small" onclick="signOut()">Sign out</button></div></header>
+<div id="content"></div></main>
+</div><div id="overlay" class="overlay" hidden><section id="dialog" class="dialog" role="dialog" aria-modal="true"></section></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script></body></html>
